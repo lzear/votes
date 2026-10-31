@@ -1,8 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
   "ignoreDependencies": [
-    // provides the tsc bin
-    "@typescript/native",
     // provides the lzear-publish bin to the forge release workflow
     "@lzear/configs"
   ],
