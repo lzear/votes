@@ -71,6 +71,23 @@ describe(TwoRoundRunoff, () => {
     expect(rounds[0]?.qualified).toStrictEqual(['a', 'b'])
   })
 
+  it('keeps who a tiebreaker sends through while the rest stay tied', () => {
+    // a, b and c tie on first choices. Borda puts a first and ties b and c,
+    // so a meets b or c in the runoff, and beats both.
+    const { ranking, rounds } = firstRun<string>({
+      candidates: ['a', 'b', 'c'],
+      ballots: [
+        { ranking: [['a'], ['b'], ['c']] },
+        { ranking: [['a'], ['c'], ['b']] },
+        { ranking: [['b'], ['a'], ['c']], weight: 2 },
+        { ranking: [['c'], ['a'], ['b']], weight: 2 },
+      ],
+      methods: [TwoRoundRunoff, Borda],
+    })
+    expect(rounds[0]?.qualified).toStrictEqual(['a', 'b', 'c'])
+    expect(ranking).toStrictEqual([['a'], ['b', 'c']])
+  })
+
   it('eliminates everyone on out-of-range round index (safety fallback)', () => {
     class Exposed<C extends string> extends TwoRoundRunoff<C> {
       public roundAt(candidates: C[], index: number) {

@@ -1,3 +1,4 @@
+import { fromMargins } from '../../test/test-utils'
 import { matrixFromBallots } from '../../utils/make-matrix'
 import { byTotalParticipation, RankedPairs } from '.'
 
@@ -264,6 +265,34 @@ describe('ranked pairs', () => {
       ['🐻'],
       ['🐌'],
       ['🪰'],
+    ])
+  })
+
+  // Past 32 candidates, who reaches c39 is stored apart from who reaches c1.
+  it.each<[string, [string, string, number][]]>([
+    [
+      'a direct win',
+      [
+        ['c0', 'c39', 3],
+        ['c39', 'c1', 2],
+        ['c1', 'c0', 1],
+      ],
+    ],
+    [
+      'a win through another candidate',
+      [
+        ['c1', 'c39', 3],
+        ['c0', 'c1', 2],
+        ['c39', 'c0', 1],
+      ],
+    ],
+  ])('finds a cycle past 32 candidates through %s', (_, wins) => {
+    const candidates = Array.from({ length: 40 }, (_c, i) => `c${i}`)
+    const steps = new RankedPairs(fromMargins(candidates, wins)).lockSteps()
+    expect(steps.flat().map((step) => step.locked)).toStrictEqual([
+      true,
+      true,
+      false,
     ])
   })
 })

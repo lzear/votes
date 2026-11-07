@@ -264,7 +264,7 @@ describe(MajorityJudgment, () => {
           candidates: ['a'],
           ballots: [{ ranking: [[], [], [], [], [], [], ['a']], weight: 1 }],
         }),
-    ).toThrow(RangeError)
+    ).toThrow(new RangeError('Grade 7 given, but there are 6 grades'))
   })
 
   it('clamps ranks past the last grade to it on request', () => {

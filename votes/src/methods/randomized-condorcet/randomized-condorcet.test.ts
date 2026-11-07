@@ -113,6 +113,19 @@ describe('randomized condorcet', () => {
   })
 })
 
+describe('a shared rng', () => {
+  // More draws would change every result drawn from the same rng after this.
+  it('gives one draw to each place but the last', () => {
+    const rng = vi.fn(() => 0.5)
+    new RandomizedCondorcet({
+      array: example1,
+      candidates: ['a', 'b', 'c'],
+      rng,
+    }).ranking()
+    expect(rng).toHaveBeenCalledTimes(2)
+  })
+})
+
 describe('pivot', () => {
   it('matrixString', () => {
     expect(matrixString(example1)).toEqual(`

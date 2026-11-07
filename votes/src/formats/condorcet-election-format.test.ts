@@ -282,6 +282,12 @@ Alice > Bob`
       { ranking: [['A'], ['B', 'C']], weight: 1 },
     ])
   })
+
+  it('leaves out lines of weight 0', () => {
+    expect(parseCondorcetElectionFormat('A > B * 0\nB > A').ballots).toEqual([
+      { ranking: [['B'], ['A']], weight: 1 },
+    ])
+  })
 })
 
 describe('stringifyCondorcetElectionFormat', () => {

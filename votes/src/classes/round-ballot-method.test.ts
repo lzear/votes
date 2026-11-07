@@ -1,5 +1,8 @@
+import { Borda } from '../methods/borda'
 import { BottomTwoRunoff } from '../methods/bottom-two-runoff'
+import { FirstPastThePost } from '../methods/first-past-the-post'
 import { InstantRunoff } from '../methods/instant-runoff'
+import { firstRun } from '../test/test-utils'
 
 const names = (n: number) =>
   Array.from({ length: n }, (_, i) => `c${String(i).padStart(2, '0')}`)
@@ -43,4 +46,21 @@ describe('the search for who wins in some order of breaking a tie', () => {
       new BottomTwoRunoff({ candidates, ballots }).ranking(),
     ).toStrictEqual([candidates])
   }, 60_000)
+})
+
+describe('tiebreakers', () => {
+  it('stops once one has broken the tie', () => {
+    const { rounds } = firstRun<string>({
+      candidates: ['a', 'b', 'c'],
+      ballots: [
+        { ranking: [['a'], ['b'], ['c']], weight: 3 },
+        { ranking: [['b'], ['c'], ['a']] },
+        { ranking: [['c'], ['b'], ['a']] },
+      ],
+      methods: [InstantRunoff, FirstPastThePost, Borda],
+    })
+    expect(rounds[0]?.tieBreakSteps?.map((s) => s.name)).toStrictEqual([
+      'FirstPastThePost',
+    ])
+  })
 })
