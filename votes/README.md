@@ -20,6 +20,24 @@ yarn add votes
 # or: npm install votes
 ```
 
+It needs Node `^22.12` or `>=24`. With TypeScript, it needs version 5.4 or later
+and `moduleResolution` `nodenext` or `bundler`: `node10` gives
+`Cannot find module 'votes'`.
+
+In a browser, import the ES module:
+
+```html
+<script type="module">
+  import { Borda } from 'https://cdn.jsdelivr.net/npm/votes@4/dist/index.js'
+
+  const borda = new Borda({
+    candidates: ['Lion', 'Bear'],
+    ballots: [{ ranking: [['Lion'], ['Bear']] }],
+  })
+  console.log(borda.ranking())
+</script>
+```
+
 ## Basic usage
 
 ```typescript
@@ -45,11 +63,16 @@ A ballot ranks candidates in tiers: `[['Bear', 'Sheep'], ['Lion']]` means Bear
 and Sheep tied first, Lion last. `weight` is how many voters cast that ballot
 (default 1). Candidates a ballot leaves unranked join it as one tied bottom tier
 by default; pass `unrankedLast: false` to score only expressed preferences
-(unranked candidates then earn nothing from that ballot). Blank ballots, ranking
-none of the candidates still in the race, don't count as cast; pass
-`countBlank: true` to count them toward absolute majorities (`AbsoluteMajority`,
-`Bucklin`, `Coombs`, `TwoRoundRunoff`, `SupplementaryVote`) and, with
-`unrankedLast`, as worst grades in `MajorityJudgment`.
+(unranked candidates then earn nothing from that ballot). So by default, a
+ballot whose ranked candidates are all out is shared among those left: instant
+runoff's winner is the same, but its round counts aren't the official ones,
+which `unrankedLast: false` gives. Burlington 2009's last round is 4,314 to
+4,064 with it (officially 4,313 to 4,061) and 4,615 to 4,365 without. The option
+can change the winner of other methods: on Dublin North 2002, it changes that of
+19 of 30. Blank ballots, ranking none of the candidates still in the race, don't
+count as cast; pass `countBlank: true` to count them toward absolute majorities
+(`AbsoluteMajority`, `Bucklin`, `Coombs`, `TwoRoundRunoff`, `SupplementaryVote`)
+and, with `unrankedLast`, as worst grades in `MajorityJudgment`.
 
 Every method takes this same `{ candidates, ballots, unrankedLast, countBlank }`
 input. Matrix methods (see the table below) also take a pairwise matrix
@@ -331,6 +354,35 @@ const text = stringifyCondorcetElectionFormat({ candidates, ballots })
 `stringifyCondorcetElectionFormat` writes weights as quantifiers (`* 3`), so
 they must be integers, and leaves each ballot's implicit last tier out; pass
 `{ implicitRanking: false }` as its second argument to write every tier.
+
+## Upgrading from 3
+
+| In a 3.0.0 project                                                                                                                                                                 | In 4.0                                                                                                                                                                             |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Approbation`, `VotingSystem.Approbation`, `'APPROBATION'`                                                                                                                         | `Approval`, `VotingSystem.Approval`, `'APPROVAL'`                                                                                                                                  |
+| `'MAJORITY_JUDGEMENT'`, as a value or a key of `methods`                                                                                                                           | `'MAJORITY_JUDGMENT'`                                                                                                                                                              |
+| `utils.matrixFromBallots`, `groupBallots`, `normalizeBallots`, `toWeightedBallots`, `scoresToRanking`                                                                              | Top-level exports. `normalizeBallots` requires `candidates` and ties unranked ones last.                                                                                           |
+| `utils.makeAntisymetric`                                                                                                                                                           | `makeAntisymmetric`                                                                                                                                                                |
+| `utils.findSmithSet`, `findCondorcet`                                                                                                                                              | `smithSet`, which returns the candidates rather than a matrix                                                                                                                      |
+| The rest of `utils`                                                                                                                                                                | Gone                                                                                                                                                                               |
+| `Minimax.Variants`                                                                                                                                                                 | `MinimaxVariant`                                                                                                                                                                   |
+| The types `Ballot`, `Matrix`, `ScoreObject`, `Round`, `Judgements`                                                                                                                 | They take the candidates' type: `Ballot<string>`                                                                                                                                   |
+| Literal candidates with `Ballot<string>[]` ballots                                                                                                                                 | No longer compiles: write `new Borda<string>(…)`                                                                                                                                   |
+| `isBallotMethod`, `isMatrixMethod`, `isBallotSystem`, `isMatrixSystem`, their types `BallotMethods`, `MatrixMethods`, `BallotSystem`, `MatrixSystem`, `needsBallot`, `needsMatrix` | Gone: every method takes the same input, so no check is needed                                                                                                                     |
+| `isRandomMethod`, `isRandomSystem`, their types `RandomMethods`, `RandomSystem`                                                                                                    | Gone: read the class's `isRandom`                                                                                                                                                  |
+| `computeRounds()`, `round.roundResult.*`, `round.idx`, `round.finished`                                                                                                            | `rounds()`, fields moved up onto the round, `round.index`, no `finished` and no last round holding only the winner                                                                 |
+| `scores()` on random methods                                                                                                                                                       | `probabilities()`                                                                                                                                                                  |
+| `method.tieBreak(ranking)`                                                                                                                                                         | Gone: chain methods in an `Election`                                                                                                                                               |
+| Changing a returned array                                                                                                                                                          | Results are readonly in the types and cached ones are frozen, so copy first: `ranking().map((tier) => [...tier])`                                                                  |
+| `MajorityJudgment` with long ballots                                                                                                                                               | Throws past `grades` (default 6): pass `grades` or `clampGrades`                                                                                                                   |
+| Results on partial ballots                                                                                                                                                         | They can change: unranked candidates now tie last in every method, as they already did in pairwise ones such as `Copeland`. `unrankedLast: false` gives `Borda`'s old scores back. |
+| Results on round ties                                                                                                                                                              | They can change: 3.0.0 put out everyone tied for last at once, see [Ties](#ties-chaining-methods)                                                                                  |
+| `dist/index.global.js` in a script tag                                                                                                                                             | Gone: use `<script type="module">`, see [Install](#install)                                                                                                                        |
+| Node below 22.12                                                                                                                                                                   | Unsupported. `require('votes')` still works on Node 22.12 and later.                                                                                                               |
+| `"moduleResolution": "node10"`                                                                                                                                                     | Use `nodenext` or `bundler`, see [Install](#install)                                                                                                                               |
+
+The [changelog](https://github.com/lzear/votes/blob/main/votes/CHANGELOG.md)
+lists every change.
 
 ## Documentation
 
