@@ -1,4 +1,6 @@
 import { abcde, balinski } from '../../test/test-utils'
+import { Baldwin } from '../baldwin'
+import { Nanson } from '../nanson'
 import { Borda } from '.'
 
 describe(Borda, () => {
@@ -65,5 +67,12 @@ describe(Borda, () => {
       candidates: ['a', 'b', 'c', 'd', 'e'],
     })
     expect(election.matrix).toStrictEqual(election.matrix)
+  })
+
+  it('gives Baldwin and Nanson the same scores when ballots rank everyone', () => {
+    const input = { candidates: abcde, ballots: balinski }
+    const scores = new Borda(input).scores()
+    expect(new Baldwin(input).rounds()[0]?.scores).toStrictEqual(scores)
+    expect(new Nanson(input).rounds()[0]?.scores).toStrictEqual(scores)
   })
 })

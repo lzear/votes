@@ -20,6 +20,15 @@ describe('normalize', () => {
     ])
   })
 
+  it('drops ballots of weight 0 when grouping', () => {
+    expect(
+      groupBallots([
+        { weight: 0, ranking: [['a']] },
+        { weight: 1, ranking: [['b']] },
+      ]),
+    ).toStrictEqual([{ weight: 1, ranking: [['b']] }])
+  })
+
   it('keeps apart ballots that differ by an empty tier', () => {
     expect(
       groupBallots([

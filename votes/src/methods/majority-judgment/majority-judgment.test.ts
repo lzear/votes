@@ -322,4 +322,26 @@ describe(MajorityJudgment, () => {
       [0, 0],
     ])
   })
+
+  it('reads a ballot of empty tiers as blank', () => {
+    const input = {
+      candidates: ['a'],
+      ballots: [{ ranking: [[], []] }, { ranking: [['x']] }],
+    }
+    expect(new MajorityJudgment(input).judgements()).toStrictEqual({
+      a: [0, 0, 0, 0, 0, 0],
+    })
+    expect(
+      new MajorityJudgment({ ...input, countBlank: true }).judgements(),
+    ).toStrictEqual({ a: [0, 0, 0, 0, 0, 2] })
+  })
+
+  it('ignores empty tiers past the last grade', () => {
+    const grading = new MajorityJudgment({
+      candidates: ['a', 'b'],
+      grades: 2,
+      ballots: [{ ranking: [['a'], [], [], []] }],
+    })
+    expect(grading.judgements()).toStrictEqual({ a: [1, 0], b: [0, 1] })
+  })
 })

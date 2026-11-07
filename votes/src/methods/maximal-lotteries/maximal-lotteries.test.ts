@@ -1,6 +1,6 @@
 import { parseCondorcetElectionFormat } from '../../formats/condorcet-election-format'
 import { productVectM } from '../../test/matrix'
-import { closeTo, matrixString } from '../../test/test-utils'
+import { closeTo, fromMargins, matrixString } from '../../test/test-utils'
 import { makeAntisymmetric, matrixFromBallots } from '../../utils'
 import { RandomizedCondorcet } from '../randomized-condorcet'
 import { MaximalLotteries } from '.'
@@ -129,5 +129,31 @@ describe('pivot', () => {
      0     -2      8
      2      0     -4
     -8      4      0`)
+  })
+})
+
+describe(MaximalLotteries, () => {
+  it('shares evenly between candidates who all tie', () => {
+    expect(
+      new MaximalLotteries(fromMargins(['a', 'b', 'c'], [])).probabilities(),
+    ).toStrictEqual({ a: 1 / 3, b: 1 / 3, c: 1 / 3 })
+  })
+
+  // Any of several lotteries would do here, but users see which one they get:
+  // changing how the solver picks changes their results.
+  it('keeps the lottery it finds when several are maximal', () => {
+    const margins = fromMargins(
+      ['a', 'b', 'c', 'd'],
+      [
+        ['c', 'a', 2],
+        ['d', 'c', 1],
+      ],
+    )
+    expect(new MaximalLotteries(margins).probabilities()).toStrictEqual({
+      a: closeTo(1 / 3),
+      b: 0,
+      c: 0,
+      d: closeTo(2 / 3),
+    })
   })
 })

@@ -266,6 +266,22 @@ Alice > Bob`
     const result = parseCondorcetElectionFormat(input)
     expect(result.candidates).toEqual(['Alice', 'Bob'])
   })
+
+  it('reads parameters with no space after the colon', () => {
+    const result = parseCondorcetElectionFormat(
+      '#/Candidates:A;B\n#/Implicit Ranking:false\n#/Weight Allowed:true\nA ^2',
+    )
+    expect(result).toEqual({
+      candidates: ['A', 'B'],
+      ballots: [{ ranking: [['A']], weight: 2 }],
+    })
+  })
+
+  it('drops empty ranks', () => {
+    expect(parseCondorcetElectionFormat('A > > B = = C >').ballots).toEqual([
+      { ranking: [['A'], ['B', 'C']], weight: 1 },
+    ])
+  })
 })
 
 describe('stringifyCondorcetElectionFormat', () => {
