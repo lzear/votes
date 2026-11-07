@@ -2,4 +2,4 @@
 'votes': patch
 ---
 
-Built with tsdown.
+Built with tsdown, keeping class names readable.

@@ -21,5 +21,9 @@ export default defineConfig({
       },
     },
   ],
-  minify: true,
+  minify: {
+    mangle: false,
+    compress: true,
+    codegen: { removeWhitespace: true },
+  },
 })

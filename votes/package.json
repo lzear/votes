@@ -33,7 +33,13 @@
   "keywords": [
     "condorcet",
     "voting-systems",
-    "elections"
+    "elections",
+    "borda",
+    "kemeny",
+    "schulze",
+    "ranked-voting",
+    "voting-methods",
+    "instant-runoff"
   ],
   "devDependencies": {
     "@lzear/forge": "^6",

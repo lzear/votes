@@ -2,4 +2,4 @@
 'votes': patch
 ---
 
-Ship the README.
+Ship the README and the licence.
