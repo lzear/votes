@@ -169,9 +169,10 @@ const reaches = (adj: Set<number>[], from: number, to: number) => {
   return false
 }
 
-// Ranked Pairs as the library documents it: equal-strength wins lock together
-// unless on a cycle with the locked ones plus their whole group; winners are
-// the sources, the rest ranked by running again.
+// Ranked Pairs as the library documents it: a win the locked ones block is
+// skipped, and the other equal-strength wins lock together unless on a cycle
+// with the locked ones plus each other; winners are the sources, the rest
+// ranked by running again.
 export const rankedPairs = (
   c: string[],
   N: number[][],
@@ -189,7 +190,9 @@ export const rankedPairs = (
   const locked: Set<number>[] = c.map(() => new Set())
   const levels = [...new Set(edges.map((e) => e.v))].toSorted(byNumber)
   for (const level of levels.toReversed()) {
-    const group = edges.filter((e) => e.v === level)
+    const group = edges.filter(
+      (e) => e.v === level && !reaches(locked, e.t, e.f),
+    )
     const withGroup = locked.map((s) => new Set(s))
     for (const e of group) withGroup[e.f]!.add(e.t)
     const lock = group.filter((e) => !reaches(withGroup, e.t, e.f))

@@ -138,6 +138,30 @@ describe('ranked pairs', () => {
     ).toStrictEqual([['c'], ['a', 'b']])
   })
 
+  it.each(['winning-votes', 'margins'] as const)(
+    'lets no blocked pair cancel a pair of its group (%s)',
+    (strength) => {
+      // a>c>d already blocks d>a, so a>b, its equal, locks alone.
+      const ballots = [
+        { ranking: [['a'], ['b'], ['c'], ['d']], weight: 5 },
+        { ranking: [['d'], ['a'], ['b'], ['c']], weight: 1 },
+        { ranking: [['b'], ['c'], ['d'], ['a']], weight: 2 },
+        { ranking: [['d'], ['b'], ['a'], ['c']], weight: 3 },
+      ]
+      const rp = new RankedPairs({
+        ...matrixFromBallots(ballots, ['a', 'b', 'c', 'd']),
+        strength,
+      })
+      expect(rp.lockSteps().at(-1)).toStrictEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ winner: 'a', loser: 'b', locked: true }),
+          expect.objectContaining({ winner: 'd', loser: 'a', locked: false }),
+        ]),
+      )
+      expect(rp.ranking()[0]).toStrictEqual(['a'])
+    },
+  )
+
   it('does not depend on candidate order', () => {
     const rankings = new Set(
       candidates4.map((_c, shift) => {

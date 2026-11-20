@@ -308,10 +308,11 @@ default; pass `strength: 'margins'` to subtract the loser's. The two differ only
 when voters tie both candidates or leave both unranked.
 
 `RankedPairs` locks equal-strength pairs simultaneously by default (ties are
-preserved rather than order-dependent). Pass `edgeSorter` — e.g. the exported
-`byTotalParticipation` — to lock them in its order like canonical Tideman; pairs
-it cannot tell apart still lock together. `lockSteps()` traces it: each group of
-pairs, in order, each locked or skipped.
+preserved rather than order-dependent): it skips a pair the locked pairs already
+block, and skips together the rest if they would close a cycle. Pass
+`edgeSorter` — e.g. the exported `byTotalParticipation` — to lock them in its
+order like canonical Tideman; pairs it cannot tell apart still lock together.
+`lockSteps()` traces it: each group of pairs, in order, each locked or skipped.
 
 ## Utilities
 

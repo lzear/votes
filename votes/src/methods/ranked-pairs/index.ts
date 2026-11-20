@@ -108,8 +108,9 @@ const computeFromMatrix = <C extends string>(
 }
 
 /**
-By default, equal-strength pairs are locked simultaneously: if they would
-form a cycle among themselves, none are locked (most neutral outcome).
+By default, equal-strength pairs are locked simultaneously. A pair that the
+pairs locked before already block is skipped; if the rest would form a cycle
+with the locked pairs, none of them is locked (most neutral outcome).
 
 Pass `edgeSorter` to lock equal-strength pairs in its order instead, like
 canonical Tideman; pairs it cannot tell apart still lock simultaneously.
@@ -157,9 +158,10 @@ export class RankedPairs<C extends string> extends MatrixScoreMethod<C> {
 
   /**
   Each pairwise win, strongest first, as groups the sorter cannot tell apart:
-  locked together, or skipped when it would close a cycle with the pairs
-  locked before and its whole group. The winners are those no locked pair
-  beats; the ranking below them runs again on the rest.
+  locked together, or skipped when the pairs locked before already block it, or
+  when it would close a cycle with them and the rest of its group. The winners
+  are those no locked pair beats; the ranking below them runs again on the
+  rest.
   */
   public lockSteps(): LockStep<C>[][] {
     const { candidates } = this.matrix

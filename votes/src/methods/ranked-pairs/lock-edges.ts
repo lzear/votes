@@ -23,9 +23,10 @@ export type Edge = {
 }
 
 /**
-Locks each group of edges in turn, dropping an edge that lies on a cycle of
-the locked edges plus its whole group. Returns whether each edge, out of `n`
-candidates, locks.
+Locks each group of edges in turn. An edge the locked edges already block is
+skipped; the others lock unless they lie on a cycle of the locked edges plus
+the group's unblocked edges. Returns whether each edge, out of `n` candidates,
+locks.
 */
 export const lockEdges = (n: number, groups: Edge[][]): boolean[][] => {
   // One bitset row per candidate: the candidates it reaches.
@@ -44,11 +45,12 @@ export const lockEdges = (n: number, groups: Edge[][]): boolean[][] => {
 
   const reach = new Uint32Array(n * words)
   return groups.map((group) => {
-    // An edge is on a cycle when its head reaches back to its tail.
+    // An edge is blocked when its head already reaches back to its tail.
+    const open = new Set(group.filter((e) => !reaches(reach, e.to, e.from)))
     const withGroup = group.length > 1 ? new Uint32Array(reach) : reach
-    if (group.length > 1) for (const e of group) link(withGroup, e.from, e.to)
+    if (group.length > 1) for (const e of open) link(withGroup, e.from, e.to)
     return group.map((e) => {
-      const locked = !reaches(withGroup, e.to, e.from)
+      const locked = open.has(e) && !reaches(withGroup, e.to, e.from)
       if (locked) link(reach, e.from, e.to)
       return locked
     })
