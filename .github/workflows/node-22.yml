@@ -15,6 +15,6 @@ permissions:
 
 jobs:
   ci:
-    uses: lzear/forge/.github/workflows/ci.yml@de870ca6954863269d6a3b43a256f7b7e002a37a # v6.1.0
+    uses: lzear/forge/.github/workflows/ci.yml@832572cf6aa50fa41525183217eafa9352430cfb # v6.2.1
     with:
       node-version: '22'
