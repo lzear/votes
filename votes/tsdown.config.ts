@@ -9,18 +9,6 @@ export default defineConfig({
   target: 'esnext',
   // No declaration maps: the package doesn't ship them.
   dts: { sourcemap: false },
-  plugins: [
-    {
-      // rolldown-plugin-dts drops the ESM build's d.ts map, but not the
-      // comment naming it
-      name: 'dts-without-map-comment',
-      generateBundle: (_, bundle) => {
-        for (const chunk of Object.values(bundle))
-          if (chunk.type === 'chunk' && chunk.fileName.endsWith('.d.ts'))
-            chunk.code = chunk.code.replace(/\n\/\/# sourceMappingURL=\S+$/, '')
-      },
-    },
-  ],
   minify: {
     mangle: false,
     compress: true,

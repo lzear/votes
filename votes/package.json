@@ -4,7 +4,7 @@
   "description": "TypeScript library of ranked voting methods",
   "license": "MIT",
   "repository": "lzear/votes",
-  "homepage": "https://github.com/lzear/votes",
+  "homepage": "https://lzear.github.io/votes/",
   "bugs": "https://github.com/lzear/votes/issues",
   "author": "lzear",
   "type": "module",
@@ -25,10 +25,7 @@
     "typecheck": "yarn run --top-level tsc --noEmit"
   },
   "files": [
-    "dist",
-    "src",
-    "!src/**/*.test.ts",
-    "!src/test"
+    "dist"
   ],
   "keywords": [
     "condorcet",
