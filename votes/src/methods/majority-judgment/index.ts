@@ -9,24 +9,22 @@ import { sum } from '../../utils/sum'
 /**
 Votes per grade, best grade first.
 */
-export type Judgements<C extends string> = Readonly<
-  Record<C, readonly number[]>
->
+export type Judgments<C extends string> = Readonly<Record<C, readonly number[]>>
 
 const makeJudgement = <C extends string>(
   candidates: readonly C[],
   ballots: Ballot<C>[],
   grades: number,
-): Judgements<C> => {
-  const judgements = Object.fromEntries(
+): Judgments<C> => {
+  const judgments = Object.fromEntries(
     candidates.map((c) => [c, Array.from({ length: grades }, () => 0)]),
   ) as Record<C, number[]>
 
   for (const ballot of ballots)
     for (const [grade, rank] of ballot.ranking.entries())
-      for (const can of rank) judgements[can][grade]! += weightOf(ballot)
+      for (const can of rank) judgments[can][grade]! += weightOf(ballot)
 
-  return judgements
+  return judgments
 }
 
 /**
@@ -86,7 +84,7 @@ Ranks by majority grade, ties broken by Balinski–Laraki's majority value.
 export class MajorityJudgment<C extends string> extends Method<C> {
   public static readonly label = 'MajorityJudgment'
 
-  private _judgements: Judgements<C> | undefined
+  private _judgments: Judgments<C> | undefined
   private _matrix?: Matrix<C>
   // Ballots keep their empty tiers, unlike BallotMethod's: a tier's index is
   // its grade.
@@ -158,11 +156,11 @@ export class MajorityJudgment<C extends string> extends Method<C> {
   /**
   Each candidate's votes per grade, best grade first.
   */
-  public judgements(): Judgements<C> {
-    this._judgements ??= deepFreeze(
+  public judgments(): Judgments<C> {
+    this._judgments ??= deepFreeze(
       makeJudgement(this.candidates, this.gradeBallots, this.grades),
     )
-    return this._judgements
+    return this._judgments
   }
 
   /**
@@ -170,16 +168,16 @@ export class MajorityJudgment<C extends string> extends Method<C> {
   0 the best, -1 without votes.
   */
   public medians(): ScoreObject<C> {
-    const judgements = this.judgements()
+    const judgments = this.judgments()
     return Object.fromEntries(
-      this.candidates.map((c) => [c, getMedian(judgements[c])]),
+      this.candidates.map((c) => [c, getMedian(judgments[c])]),
     ) as ScoreObject<C>
   }
 
   public ranking(): Ranking<C> {
-    const judgements = this.judgements()
+    const judgments = this.judgments()
     const values = new Map(
-      this.candidates.map((c) => [c, majorityValue(judgements[c])]),
+      this.candidates.map((c) => [c, majorityValue(judgments[c])]),
     )
     const compare = (a: C, b: C) =>
       compareValues(values.get(a)!, values.get(b)!)

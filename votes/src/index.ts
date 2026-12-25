@@ -24,11 +24,11 @@ export { Dictator } from './methods/dictator'
 export { FirstPastThePost } from './methods/first-past-the-post'
 export { InstantRunoff } from './methods/instant-runoff'
 export { Kemeny } from './methods/kemeny'
-export { type Judgements, MajorityJudgment } from './methods/majority-judgment'
+export { type Judgments, MajorityJudgment } from './methods/majority-judgment'
 export { MaximalLotteries } from './methods/maximal-lotteries'
 export {
   Minimax,
-  MinimaxVariant,
+  type MinimaxStrength,
   type WorstDefeat as MinimaxWorstDefeat,
 } from './methods/minimax'
 export { MinimaxTD } from './methods/minimax-td'
@@ -59,9 +59,9 @@ export type {
   Ballot,
   Matrix,
   Profile,
-  QE,
   Ranking,
   Round,
+  RoundOutcome,
   ScoreObject,
   TieBreakStep,
 } from './types'

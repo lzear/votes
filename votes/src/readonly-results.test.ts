@@ -70,18 +70,18 @@ describe('readonly results', () => {
     }
   })
 
-  it('keeps the judgements and candidates', () => {
+  it('keeps the judgments and candidates', () => {
     const mj = new MajorityJudgment({ candidates, ballots })
     const ranking = mj.ranking()
     expect(() => {
-      // @ts-expect-error judgements are readonly
-      mj.judgements().a[0] = 99
+      // @ts-expect-error judgments are readonly
+      mj.judgments().a[0] = 99
     }).toThrow(TypeError)
     expect(() => {
       // @ts-expect-error candidates are readonly
       mj.candidates.push('zz')
     }).toThrow(TypeError)
-    expect(mj.judgements().a?.[0]).toBe(4)
+    expect(mj.judgments().a?.[0]).toBe(4)
     expect(mj.ranking()).toStrictEqual(ranking)
   })
 

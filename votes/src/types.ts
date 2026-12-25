@@ -107,7 +107,7 @@ export type TieBreakStep<C extends string> = {
 /**
 What a round decides: who stays in the race, and who goes out.
 */
-export type QE<C extends string, I = undefined> = {
+export type RoundOutcome<C extends string, I = undefined> = {
   /**
   Candidates still in the race after this round. In the last, the winners:
   several when it stops on a tie whose order decides who wins, those who
@@ -144,7 +144,7 @@ export type Round<C extends string, I = undefined> = {
   Candidates still in the race.
   */
   readonly candidates: readonly C[]
-} & QE<C, I>
+} & RoundOutcome<C, I>
 
 /**
 Each method's id, such as `VotingSystem.Borda` (`'BORDA'`): `methods` maps it

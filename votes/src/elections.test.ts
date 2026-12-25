@@ -137,13 +137,13 @@ describe('Wikipedia’s Minimax example without a Condorcet winner', () => {
   }
 
   it.each([
-    ['WinningVotes', 'A'],
-    ['Margins', 'B'],
-    ['PairwiseOpposition', 'D'],
-  ] as const)('%s variant', (variant, winner) => {
+    ['winning-votes', 'A'],
+    ['margins', 'B'],
+    ['pairwise-opposition', 'D'],
+  ] as const)('%s strength', (strength, winner) => {
     const ranking = new V.Minimax({
       ...minimax,
-      variant: V.MinimaxVariant[variant],
+      strength,
     }).ranking()
     expect(top(ranking)).toBe(winner)
   })

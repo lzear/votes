@@ -16,7 +16,7 @@ export abstract class MatrixScoreMethod<C extends string>
   implements Scorer<C>, Matrixer<C>
 {
   private readonly _matrix: Matrix<C>
-  // With the subclass's own options (Minimax's variant, …), which restrict()
+  // With the subclass's own options (Minimax's strength, …), which restrict()
   // passes back along with a smaller matrix.
   private readonly input: Matrix<C> | Profile<C>
 

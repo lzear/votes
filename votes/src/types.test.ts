@@ -9,12 +9,13 @@ import {
   MaximalLotteries,
   Method,
   methods,
+  Minimax,
   normalizeBallots,
-  type QE,
   RandomizedCondorcet,
   RankedPairs,
   type RankedPairsEdgeSorter,
   type Ranker,
+  type RoundOutcome,
   type Run,
   Schulze,
   TidemanAlternative,
@@ -74,6 +75,16 @@ describe('types', () => {
     expect(grouped?.id).toBe(2)
   })
 
+  it('leaves pairwise opposition to Minimax', () => {
+    const profile = { candidates, ballots: [] }
+    const strength = 'pairwise-opposition'
+    expect(new Minimax({ ...profile, strength }).strength).toBe(strength)
+    // @ts-expect-error: RankedPairs measures no pairwise opposition
+    expect(new RankedPairs({ ...profile, strength }).ranking()).toHaveLength(1)
+    // @ts-expect-error: Schulze measures no pairwise opposition
+    expect(new Schulze({ ...profile, strength }).ranking()).toHaveLength(1)
+  })
+
   it('names the types public signatures use', () => {
     const topSet: TidemanAlternativeTopSet = 'schwartz'
     const entry: EntryOptions = { mode: 'full', label: 'Pairs' }
@@ -88,7 +99,7 @@ describe('types', () => {
     const runs: readonly Run<'a' | 'b' | 'c'>[] =
       election.result().steps[0]?.runs ?? []
     expect(runs).toHaveLength(1)
-    const round: QE<'a'> = {
+    const round: RoundOutcome<'a'> = {
       qualified: ['a'],
       eliminated: [],
       scores: { a: 1 },

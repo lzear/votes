@@ -1,5 +1,5 @@
 import { RoundBallotMethodTb } from '../../classes/round-ballot-method-tb'
-import type { QE, TieBreakStep } from '../../types'
+import type { RoundOutcome, TieBreakStep } from '../../types'
 import { scoresToRanking, scoresZero } from '../../utils'
 import { majorityWinner } from '../absolute-majority'
 import { firstChoices } from '../first-past-the-post/iterate-first-choices'
@@ -47,7 +47,7 @@ export class TwoRoundRunoff<C extends string> extends RoundBallotMethodTb<C> {
   private top(
     candidates: readonly C[],
     k: number,
-  ): { round: QE<C>; cut: Cut<C> } {
+  ): { round: RoundOutcome<C>; cut: Cut<C> } {
     const scores = firstChoices(this.ballots, candidates)
     let cut: Cut<C> = { through: [], tied: [], spots: 0 }
     const tieBreakSteps: TieBreakStep<C>[] = []
@@ -69,7 +69,7 @@ export class TwoRoundRunoff<C extends string> extends RoundBallotMethodTb<C> {
   }
 
   // Those who win the runoff of some pair that breaking the cut gives.
-  private openRunoff(finalists: readonly C[]): QE<C> {
+  private openRunoff(finalists: readonly C[]): RoundOutcome<C> {
     const { through, tied, spots } = this.cut
     const pairs =
       spots === 1
@@ -88,7 +88,7 @@ export class TwoRoundRunoff<C extends string> extends RoundBallotMethodTb<C> {
   /**
   @internal
   */
-  protected round(candidates: readonly C[], index: number): QE<C> {
+  protected round(candidates: readonly C[], index: number): RoundOutcome<C> {
     // Runoff winners tied, after eliminating those below them.
     if (index > 1)
       return {

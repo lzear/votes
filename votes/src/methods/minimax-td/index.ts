@@ -1,13 +1,13 @@
 import type { Matrix, ScoreObject } from '../../types'
 import { findSmithSet, scoresAny } from '../../utils'
-import { Minimax, type MinimaxVariant } from '../minimax'
+import { Minimax, type MinimaxStrength } from '../minimax'
 
 const computeScores = <C extends string>(
   matrix: Matrix<C>,
-  variant: MinimaxVariant,
+  strength: MinimaxStrength,
   excludeTies: boolean,
 ): ScoreObject<C> => {
-  const minimax = new Minimax({ ...matrix, variant, excludeTies })
+  const minimax = new Minimax({ ...matrix, strength, excludeTies })
   const smithSet = findSmithSet(matrix)
   const minimaxScores = minimax.scores()
   const smithSetScores = Object.fromEntries(
@@ -25,7 +25,7 @@ const computeScores = <C extends string>(
 Requested in https://github.com/lzear/votes/issues/76
 
 The Minimax-TD process:
-1. Do the pairwise comparisons using Margins, the default `variant` (the number of voters ranking X above Y minus the number of voters ranking Y above X. )
+1. Do the pairwise comparisons using margins, the default `strength` (the number of voters ranking X above Y minus the number of voters ranking Y above X. )
 1. Find the [Smith Set](https://en.wikipedia.org/wiki/Smith_set), the smallest non-empty set of candidates such that each member defeats every candidate outside the set in a pairwise comparison. [That Algorithm may be found here.](https://electowiki.org/wiki/Maximal_elements_algorithms)
 1. If there is one member of the Smith set, that is the winner.
 1. If there are multiple members of the Smith set, using the [Minimax method](https://en.wikipedia.org/wiki/Minimax_Condorcet_method), the candidate in the Smith set with the lowest 'worst pairwise defeat' (which can be negative, equivalent to the lowest 'worst pairwise victory' if there are no defeats) is the winner. See examples below...
@@ -71,6 +71,6 @@ export class MinimaxTD<C extends string> extends Minimax<C> {
   public static override readonly label = 'MinimaxTD'
 
   public override scores(): ScoreObject<C> {
-    return computeScores(this.matrix, this.minimaxVariant, this.excludeTies)
+    return computeScores(this.matrix, this.strength, this.excludeTies)
   }
 }

@@ -3,7 +3,7 @@ import { Borda } from './methods/borda'
 import { Copeland } from './methods/copeland'
 import { FirstPastThePost } from './methods/first-past-the-post'
 import { InstantRunoff } from './methods/instant-runoff'
-import { Minimax, MinimaxVariant } from './methods/minimax'
+import { Minimax } from './methods/minimax'
 import { RandomCandidates } from './methods/random-candidates'
 import { RandomDictator } from './methods/random-dictator'
 import { RankedPairs } from './methods/ranked-pairs'
@@ -124,10 +124,10 @@ describe('restrict', () => {
     expect(
       new RandomDictator(profile).restrict(pair).probabilities(),
     ).toStrictEqual({ a: 1, b: 0 })
-    const variant = MinimaxVariant.WinningVotes
     expect(
-      new Minimax({ ...profile, variant }).restrict(pair).minimaxVariant,
-    ).toBe(variant)
+      new Minimax({ ...profile, strength: 'winning-votes' }).restrict(pair)
+        .strength,
+    ).toBe('winning-votes')
     const strength = 'margins'
     expect(new Schulze({ ...profile, strength }).restrict(pair).strength).toBe(
       strength,

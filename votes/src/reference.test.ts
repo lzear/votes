@@ -17,8 +17,8 @@ import {
   MajorityJudgment,
   MaximalLotteries,
   Minimax,
+  type MinimaxStrength,
   MinimaxTD,
-  MinimaxVariant,
   Nanson,
   RandomDictator,
   RandomizedCondorcet,
@@ -151,10 +151,12 @@ describe.each(kinds)('on %s profiles', (kind) => {
   })
 
   it.each(
-    Object.values(MinimaxVariant).flatMap((variant) =>
-      [false, true].map((excludeTies) => ({ variant, excludeTies })),
+    (
+      ['margins', 'winning-votes', 'pairwise-opposition'] as MinimaxStrength[]
+    ).flatMap((strength) =>
+      [false, true].map((excludeTies) => ({ strength, excludeTies })),
     ),
-  )('Minimax $variant, excludeTies $excludeTies', (options) => {
+  )('Minimax $strength, excludeTies $excludeTies', (options) => {
     expect(
       mismatches(
         ps,
@@ -164,7 +166,7 @@ describe.each(kinds)('on %s profiles', (kind) => {
             R.minimaxScores(
               p.candidates,
               M(p),
-              options.variant,
+              options.strength,
               options.excludeTies,
             ),
           ),

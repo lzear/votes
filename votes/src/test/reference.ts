@@ -576,17 +576,17 @@ export const copelandScores = (c: string[], N: number[][]) => {
         s[x]! += N[i]![j]! > N[j]![i]! ? 1 : 0.5
   return s
 }
-// Minus the worst defeat, as the variant measures it, with `excludeTies` over
+// Minus the worst defeat, as `strength` measures it, with `excludeTies` over
 // the duels not tied unless all are.
 export const minimaxScores = (
   c: string[],
   N: number[][],
-  variant: string,
+  strength: string,
   excludeTies = false,
 ) => {
   const defeat = (against: number, pro: number) => {
-    if (variant === 'MARGINS') return against - pro
-    if (variant === 'WINNING_VOTES') return against > pro ? against : 0
+    if (strength === 'margins') return against - pro
+    if (strength === 'winning-votes') return against > pro ? against : 0
     return against
   }
   return Object.fromEntries(

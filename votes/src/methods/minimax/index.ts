@@ -1,33 +1,27 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { MatrixScoreMethod } from '../../classes/matrix-score-method'
 import type { Matrix, Profile, ScoreObject } from '../../types'
+import type { Strength } from '../../utils/strength'
 
 /**
 How `Minimax` measures a defeat of x by y: by the margin, y's votes over x
-minus x's over y (`Margins`, the default); by y's votes over x if y wins,
-else 0 (`WinningVotes`); or by y's votes over x, win or lose
-(`PairwiseOpposition`).
+minus x's over y (`'margins'`, the default); by y's votes over x if y wins,
+else 0 (`'winning-votes'`); or by y's votes over x, win or lose
+(`'pairwise-opposition'`).
 */
-export const MinimaxVariant = {
-  WinningVotes: 'WINNING_VOTES',
-  Margins: 'MARGINS',
-  PairwiseOpposition: 'PAIRWISE_OPPOSITION',
-} as const
-/**
-How `Minimax` measures a defeat, such as `'MARGINS'`.
-*/
-export type MinimaxVariant =
-  (typeof MinimaxVariant)[keyof typeof MinimaxVariant]
+export type MinimaxStrength = Strength | 'pairwise-opposition'
 
-const scoreXY = {
-  [MinimaxVariant.Margins]: (xOverY: number, yOverX: number) => xOverY - yOverX, // default
-  [MinimaxVariant.PairwiseOpposition]: (xOverY: number) => xOverY,
-  [MinimaxVariant.WinningVotes]: (xOverY: number, yOverX: number) =>
-    xOverY > yOverX ? xOverY : 0,
+const scoreXY: Record<
+  MinimaxStrength,
+  (xOverY: number, yOverX: number) => number
+> = {
+  margins: (xOverY, yOverX) => xOverY - yOverX, // default
+  'pairwise-opposition': (xOverY) => xOverY,
+  'winning-votes': (xOverY, yOverX) => (xOverY > yOverX ? xOverY : 0),
 }
 
 /**
-A candidate's worst result: the largest `defeat` (by the variant's measure,
+A candidate's worst result: the largest `defeat` (as `strength` measures it,
 negative when it wins every duel by margins) and the `opponents` inflicting
 it.
 */
@@ -38,7 +32,7 @@ export type WorstDefeat<C extends string> = {
 
 const computeWorstDefeats = <C extends string>(
   matrix: Matrix<C>,
-  variant: MinimaxVariant,
+  strength: MinimaxStrength,
   excludeTies: boolean,
 ): Record<C, WorstDefeat<C>> =>
   Object.fromEntries(
@@ -62,7 +56,7 @@ const computeWorstDefeats = <C extends string>(
           ? duels.filter(([, x, y]) => x !== y)
           : duels
       const defeats = counted.map(
-        ([opponent, x, y]) => [opponent, scoreXY[variant](x, y)] as const,
+        ([opponent, x, y]) => [opponent, scoreXY[strength](x, y)] as const,
       )
       const defeat = Math.max(...defeats.map(([, d]) => d))
       return [
@@ -77,7 +71,7 @@ const computeWorstDefeats = <C extends string>(
 
 /**
 The candidate whose worst defeat is the smallest wins. Scores are minus each
-candidate's worst defeat, measured by `variant`.
+candidate's worst defeat, measured by `strength`.
 
 #### Wikipedia: [Minimax Condorcet method](https://en.wikipedia.org/wiki/Minimax_Condorcet_method)
 */
@@ -85,9 +79,9 @@ export class Minimax<C extends string> extends MatrixScoreMethod<C> {
   public static readonly label: string = 'Minimax'
 
   /**
-  How it measures a defeat: the `variant` option.
+  How it measures a defeat: the `strength` option.
   */
-  public readonly minimaxVariant: MinimaxVariant
+  public readonly strength: MinimaxStrength
   /**
   Whether it leaves tied duels out: the `excludeTies` option.
   */
@@ -96,9 +90,9 @@ export class Minimax<C extends string> extends MatrixScoreMethod<C> {
   constructor(
     i: (Matrix<C> | Profile<C>) & {
       /**
-      How to measure a defeat (default `MinimaxVariant.Margins`).
+      How to measure a defeat (default `'margins'`).
       */
-      variant?: MinimaxVariant | undefined
+      strength?: MinimaxStrength | undefined
       /**
       Whether to leave tied duels out of a candidate's worst defeat
       (default false), unless every duel of theirs is a tie.
@@ -107,7 +101,7 @@ export class Minimax<C extends string> extends MatrixScoreMethod<C> {
     },
   ) {
     super(i)
-    this.minimaxVariant = i.variant ?? MinimaxVariant.Margins
+    this.strength = i.strength ?? 'margins'
     this.excludeTies = i.excludeTies ?? false
   }
 
@@ -125,10 +119,6 @@ export class Minimax<C extends string> extends MatrixScoreMethod<C> {
   negated.
   */
   public worstDefeats(): Record<C, WorstDefeat<C>> {
-    return computeWorstDefeats(
-      this.matrix,
-      this.minimaxVariant,
-      this.excludeTies,
-    )
+    return computeWorstDefeats(this.matrix, this.strength, this.excludeTies)
   }
 }

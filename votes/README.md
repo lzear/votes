@@ -298,9 +298,9 @@ of `scores()`, and draw their ranking once per instance.
 derive from.
 
 `Minimax` also exposes `worstDefeats()`: each candidate's worst defeat and the
-opponents inflicting it. It measures a defeat by its margin; pass `variant`
-(`MinimaxVariant.WinningVotes` or `PairwiseOpposition`) to measure it otherwise,
-and `excludeTies: true` to leave tied duels out.
+opponents inflicting it. It measures a defeat by its margin; pass `strength`
+(`'winning-votes'` or `'pairwise-opposition'`) to measure it otherwise, and
+`excludeTies: true` to leave tied duels out.
 
 `RankedPairs` and `Schulze` measure a pairwise win by the winner's votes by
 default; pass `strength: 'margins'` to subtract the loser's. The two differ only
@@ -365,8 +365,9 @@ they must be integers, and leaves each ballot's implicit last tier out; pass
 | `utils.makeAntisymetric`                                                                                                                                                           | `makeAntisymmetric`                                                                                                                                                                |
 | `utils.findSmithSet`, `findCondorcet`                                                                                                                                              | `smithSet`, which returns the candidates rather than a matrix                                                                                                                      |
 | The rest of `utils`                                                                                                                                                                | Gone                                                                                                                                                                               |
-| `Minimax.Variants`                                                                                                                                                                 | `MinimaxVariant`                                                                                                                                                                   |
-| The types `Ballot`, `Matrix`, `ScoreObject`, `Round`, `Judgements`                                                                                                                 | They take the candidates' type: `Ballot<string>`                                                                                                                                   |
+| `Minimax.Variants`, `MinimaxVariant` (`'WINNING_VOTES'`, `'MARGINS'`, `'PAIRWISE_OPPOSITION'`), the `variant` option, the `minimaxVariant` property                                | The `strength` option and property: `'winning-votes'`, `'margins'`, `'pairwise-opposition'`, typed `MinimaxStrength`                                                               |
+| `judgements()` on `MajorityJudgment`, the type `Judgements`                                                                                                                        | `judgments()`, `Judgments<C>`                                                                                                                                                      |
+| The types `Ballot`, `Matrix`, `ScoreObject`, `Round`                                                                                                                               | They take the candidates' type: `Ballot<string>`                                                                                                                                   |
 | Literal candidates with `Ballot<string>[]` ballots                                                                                                                                 | No longer compiles: write `new Borda<string>(…)`                                                                                                                                   |
 | `isBallotMethod`, `isMatrixMethod`, `isBallotSystem`, `isMatrixSystem`, their types `BallotMethods`, `MatrixMethods`, `BallotSystem`, `MatrixSystem`, `needsBallot`, `needsMatrix` | Gone: every method takes the same input, so no check is needed                                                                                                                     |
 | `isRandomMethod`, `isRandomSystem`, their types `RandomMethods`, `RandomSystem`                                                                                                    | Gone: read the class's `isRandom`                                                                                                                                                  |

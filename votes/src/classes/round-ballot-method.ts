@@ -1,4 +1,4 @@
-import type { Ballot, QE, Ranking, Round } from '../types'
+import type { Ballot, Ranking, Round, RoundOutcome } from '../types'
 import { deepFreeze, groupBallots } from '../utils'
 import { BallotMethod } from './ballot-method'
 import type { Ranker } from './method'
@@ -7,7 +7,9 @@ import type { Ranker } from './method'
 A round, and with `open`, the tie the tiebreakers leave when its order
 decides the outcome: one of it goes out next, but nothing says which.
 */
-export type Step<C extends string, I> = QE<C, I> & { open?: readonly C[] }
+export type Step<C extends string, I> = RoundOutcome<C, I> & {
+  open?: readonly C[]
+}
 
 // Races to try at most when finding who wins in some order of breaking ties.
 const MAX_RACES = 10_000

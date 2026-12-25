@@ -1,5 +1,5 @@
 import { RoundBallotMethodTb } from '../../classes/round-ballot-method-tb'
-import type { QE } from '../../types'
+import type { RoundOutcome } from '../../types'
 import { config } from '../../utils/config'
 import { sum } from '../../utils/sum'
 import { matrixBordaScores } from '../borda'
@@ -27,7 +27,7 @@ export class Nanson<C extends string> extends RoundBallotMethodTb<
   /**
   @internal
   */
-  protected round(candidates: readonly C[]): QE<C, NansonInfo> {
+  protected round(candidates: readonly C[]): RoundOutcome<C, NansonInfo> {
     const scores = matrixBordaScores(this.matrix, this.ballots, candidates)
     const values = Object.values<number>(scores)
     const avg = sum(values) / values.length

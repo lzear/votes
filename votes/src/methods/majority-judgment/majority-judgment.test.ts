@@ -7,7 +7,7 @@ describe(MajorityJudgment, () => {
       ballots: [{ weight: 1, ranking: [] }],
     })
     expect(a.ranking()).toStrictEqual([['a']])
-    expect(a.judgements()).toStrictEqual({ a: [0, 0, 0, 0, 0, 0] })
+    expect(a.judgments()).toStrictEqual({ a: [0, 0, 0, 0, 0, 0] })
     expect(a.matrix).toStrictEqual({ array: [[0]], candidates: ['a'] })
     expect(a.matrix).toStrictEqual({ array: [[0]], candidates: ['a'] })
   })
@@ -17,7 +17,7 @@ describe(MajorityJudgment, () => {
       ballots: [{ weight: 1, ranking: [['a']] }],
     })
     expect(a.ranking()).toStrictEqual([['a']])
-    expect(a.judgements()).toStrictEqual({ a: [1, 0, 0, 0, 0, 0] })
+    expect(a.judgments()).toStrictEqual({ a: [1, 0, 0, 0, 0, 0] })
   })
   it('handles 1 vote 1 candidate 2nd rank', () => {
     const a = new MajorityJudgment({
@@ -25,7 +25,7 @@ describe(MajorityJudgment, () => {
       ballots: [{ weight: 1, ranking: [[], ['a']] }],
     })
     expect(a.ranking()).toStrictEqual([['a']])
-    expect(a.judgements()).toStrictEqual({ a: [0, 1, 0, 0, 0, 0] })
+    expect(a.judgments()).toStrictEqual({ a: [0, 1, 0, 0, 0, 0] })
   })
   it('handles 1 vote 1 candidate last rank', () => {
     const a = new MajorityJudgment({
@@ -33,7 +33,7 @@ describe(MajorityJudgment, () => {
       ballots: [{ weight: 1, ranking: [[], [], [], [], [], ['a']] }],
     })
     expect(a.ranking()).toStrictEqual([['a']])
-    expect(a.judgements()).toStrictEqual({ a: [0, 0, 0, 0, 0, 1] })
+    expect(a.judgments()).toStrictEqual({ a: [0, 0, 0, 0, 0, 1] })
   })
 
   it('handles 1 vote 2 candidates 1st rank', () => {
@@ -41,7 +41,7 @@ describe(MajorityJudgment, () => {
       candidates: ['a', 'b'],
       ballots: [{ weight: 1, ranking: [['a', 'b']] }],
     })
-    expect(a.judgements()).toStrictEqual({
+    expect(a.judgments()).toStrictEqual({
       a: [1, 0, 0, 0, 0, 0],
       b: [1, 0, 0, 0, 0, 0],
     })
@@ -53,7 +53,7 @@ describe(MajorityJudgment, () => {
       ballots: [{ weight: 1, ranking: [['a'], ['b']] }],
     })
     expect(a.ranking()).toStrictEqual([['a'], ['b']])
-    expect(a.judgements()).toStrictEqual({
+    expect(a.judgments()).toStrictEqual({
       a: [1, 0, 0, 0, 0, 0],
       b: [0, 1, 0, 0, 0, 0],
     })
@@ -64,7 +64,7 @@ describe(MajorityJudgment, () => {
       ballots: [{ weight: 1, ranking: [['b'], [], [], [], [], ['a']] }],
     })
     expect(a.ranking()).toStrictEqual([['b'], ['a']])
-    expect(a.judgements()).toStrictEqual({
+    expect(a.judgments()).toStrictEqual({
       b: [1, 0, 0, 0, 0, 0],
       a: [0, 0, 0, 0, 0, 1],
     })
@@ -79,7 +79,7 @@ describe(MajorityJudgment, () => {
       ],
     })
     expect(a.ranking()).toStrictEqual([['a', 'b']])
-    expect(a.judgements()).toStrictEqual({
+    expect(a.judgments()).toStrictEqual({
       a: [1, 0, 0, 0, 0, 1],
       b: [1, 0, 0, 0, 0, 1],
     })
@@ -105,7 +105,7 @@ describe(MajorityJudgment, () => {
         ],
       ]
     `)
-    expect(a.judgements()).toMatchInlineSnapshot(`
+    expect(a.judgments()).toMatchInlineSnapshot(`
       {
         "a": [
           1,
@@ -175,7 +175,7 @@ describe(MajorityJudgment, () => {
         ],
       ]
     `)
-    expect(a.judgements()).toMatchInlineSnapshot(`
+    expect(a.judgments()).toMatchInlineSnapshot(`
       {
         "a": [
           1,
@@ -237,7 +237,7 @@ describe(MajorityJudgment, () => {
       candidates: ['a', 'b'],
       ballots: [{ ranking: [['a'], ['a', 'b']], weight: 1 }],
     })
-    expect(mj.judgements()).toStrictEqual({
+    expect(mj.judgments()).toStrictEqual({
       a: [1, 0, 0, 0, 0, 0],
       b: [0, 1, 0, 0, 0, 0],
     })
@@ -249,7 +249,7 @@ describe(MajorityJudgment, () => {
       ballots: [{ ranking: [[], [], [], [], [], ['a'], [], ['b']], weight: 1 }],
       grades: 8,
     })
-    expect(mj.judgements()).toStrictEqual({
+    expect(mj.judgments()).toStrictEqual({
       a: [0, 0, 0, 0, 0, 1, 0, 0],
       b: [0, 0, 0, 0, 0, 0, 0, 1],
     })
@@ -274,7 +274,7 @@ describe(MajorityJudgment, () => {
       grades: 2,
       clampGrades: true,
     })
-    expect(mj.judgements()).toStrictEqual({ a: [1, 0], b: [0, 1], c: [0, 1] })
+    expect(mj.judgments()).toStrictEqual({ a: [1, 0], b: [0, 1], c: [0, 1] })
     expect(mj.ranking()).toStrictEqual([['a'], ['b', 'c']])
   })
 
@@ -295,12 +295,12 @@ describe(MajorityJudgment, () => {
       ],
     }
     const mj = new MajorityJudgment(input)
-    expect(mj.judgements()).toStrictEqual({
+    expect(mj.judgments()).toStrictEqual({
       a: [1, 0, 0, 0, 0, 99],
       b: [0, 100, 0, 0, 0, 0],
     })
     expect(mj.ranking()).toStrictEqual([['b'], ['a']])
-    expect(mj.restrict(['a']).judgements()).toStrictEqual({
+    expect(mj.restrict(['a']).judgments()).toStrictEqual({
       a: [1, 0, 0, 0, 0, 99],
     })
     expect(mj.matrix.array).toStrictEqual([
@@ -309,7 +309,7 @@ describe(MajorityJudgment, () => {
     ])
 
     expect(
-      new MajorityJudgment({ ...input, countBlank: true }).judgements(),
+      new MajorityJudgment({ ...input, countBlank: true }).judgments(),
     ).toStrictEqual({
       a: [1, 0, 0, 0, 0, 104],
       b: [0, 100, 0, 0, 0, 5],
@@ -328,11 +328,11 @@ describe(MajorityJudgment, () => {
       candidates: ['a'],
       ballots: [{ ranking: [[], []] }, { ranking: [['x']] }],
     }
-    expect(new MajorityJudgment(input).judgements()).toStrictEqual({
+    expect(new MajorityJudgment(input).judgments()).toStrictEqual({
       a: [0, 0, 0, 0, 0, 0],
     })
     expect(
-      new MajorityJudgment({ ...input, countBlank: true }).judgements(),
+      new MajorityJudgment({ ...input, countBlank: true }).judgments(),
     ).toStrictEqual({ a: [0, 0, 0, 0, 0, 2] })
   })
 
@@ -342,6 +342,6 @@ describe(MajorityJudgment, () => {
       grades: 2,
       ballots: [{ ranking: [['a'], [], [], []] }],
     })
-    expect(grading.judgements()).toStrictEqual({ a: [1, 0], b: [0, 1] })
+    expect(grading.judgments()).toStrictEqual({ a: [1, 0], b: [0, 1] })
   })
 })

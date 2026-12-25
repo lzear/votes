@@ -1,7 +1,7 @@
 import { abcde, balinski } from '../../test/test-utils'
 import { matrixFromBallots } from '../../utils'
 import { MinimaxTD } from '../minimax-td'
-import { Minimax, MinimaxVariant } from '.'
+import { Minimax } from '.'
 
 describe(Minimax, () => {
   it('scores', () => {
@@ -15,10 +15,10 @@ describe(Minimax, () => {
     })
   })
 
-  it('scores with variants', () => {
+  it('scores with each strength', () => {
     const election1 = new Minimax({
       ...matrixFromBallots(balinski, abcde),
-      variant: MinimaxVariant.WinningVotes,
+      strength: 'winning-votes',
     })
     expect(election1.scores()).toStrictEqual({
       a: -67,
@@ -29,7 +29,7 @@ describe(Minimax, () => {
     })
     const election2 = new Minimax({
       ...matrixFromBallots(balinski, abcde),
-      variant: MinimaxVariant.Margins,
+      strength: 'margins',
     })
     expect(election2.scores()).toStrictEqual({
       a: -34,
@@ -40,7 +40,7 @@ describe(Minimax, () => {
     })
     const election3 = new Minimax({
       ...matrixFromBallots(balinski, abcde),
-      variant: MinimaxVariant.PairwiseOpposition,
+      strength: 'pairwise-opposition',
     })
     expect(election3.scores()).toStrictEqual({
       a: -67,
@@ -62,10 +62,10 @@ describe(Minimax, () => {
     ])
   })
 
-  it('ranks the same for all variants with Balinski', () => {
+  it('ranks the same for every strength with Balinski', () => {
     const election1 = new Minimax({
       ...matrixFromBallots(balinski, abcde),
-      variant: MinimaxVariant.WinningVotes,
+      strength: 'winning-votes',
     })
     expect(election1.ranking()).toStrictEqual([
       ['c'],
@@ -76,7 +76,7 @@ describe(Minimax, () => {
     ])
     const election2 = new Minimax({
       ...matrixFromBallots(balinski, abcde),
-      variant: MinimaxVariant.Margins,
+      strength: 'margins',
     })
     expect(election2.ranking()).toStrictEqual([
       ['c'],
@@ -87,7 +87,7 @@ describe(Minimax, () => {
     ])
     const election3 = new Minimax({
       ...matrixFromBallots(balinski, abcde),
-      variant: MinimaxVariant.PairwiseOpposition,
+      strength: 'pairwise-opposition',
     })
     expect(election3.ranking()).toStrictEqual([
       ['c'],
@@ -150,12 +150,12 @@ describe(Minimax, () => {
     for (const Ctor of [Minimax, MinimaxTD]) {
       const restricted = new Ctor({
         ...matrixFromBallots(balinski, abcde),
-        variant: MinimaxVariant.WinningVotes,
+        strength: 'winning-votes',
         excludeTies: true,
       }).restrict(['a', 'b', 'c'])
       expect(restricted).toBeInstanceOf(Ctor)
       expect(restricted).toMatchObject({
-        minimaxVariant: MinimaxVariant.WinningVotes,
+        strength: 'winning-votes',
         excludeTies: true,
       })
     }

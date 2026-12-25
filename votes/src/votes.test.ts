@@ -17,7 +17,7 @@ import {
   MajorityJudgment,
   MaximalLotteries,
   Minimax,
-  MinimaxVariant,
+  type MinimaxStrength,
   Nanson,
   RandomCandidates,
   RandomizedCondorcet,
@@ -497,23 +497,14 @@ describe('round tiebreakers', () => {
       { ranking: [['d'], ['c'], ['b'], ['a']], weight: 1 },
       { ranking: [['a'], ['b']], weight: 1 },
     ]
-    const irv = (variant: MinimaxVariant) =>
+    const irv = (strength: MinimaxStrength) =>
       firstRun({
         candidates: tieCandidates,
         ballots,
-        methods: [InstantRunoff, Minimax.with({ mode: 'full', variant })],
+        methods: [InstantRunoff, Minimax.with({ mode: 'full', strength })],
       }).ranking
-    expect(irv(MinimaxVariant.Margins)).toStrictEqual([
-      ['d'],
-      ['a'],
-      ['b'],
-      ['c'],
-    ])
-    expect(irv(MinimaxVariant.PairwiseOpposition)).toStrictEqual([
-      ['d'],
-      ['a'],
-      ['b', 'c'],
-    ])
+    expect(irv('margins')).toStrictEqual([['d'], ['a'], ['b'], ['c']])
+    expect(irv('pairwise-opposition')).toStrictEqual([['d'], ['a'], ['b', 'c']])
   })
 
   it("forwards the election's unrankedLast setting into ballot tiebreakers", () => {
