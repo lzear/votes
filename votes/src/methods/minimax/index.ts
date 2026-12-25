@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { MatrixScoreMethod } from '../../classes/matrix-score-method'
 import type { Matrix, Profile, ScoreObject } from '../../types'
-import type { Strength } from '../../utils/strength'
+import { oneOf } from '../../utils/options'
+import { type Strength, STRENGTHS } from '../../utils/strength'
 
 /**
 How `Minimax` measures a defeat of x by y: by the margin, y's votes over x
@@ -101,7 +102,10 @@ export class Minimax<C extends string> extends MatrixScoreMethod<C> {
     },
   ) {
     super(i)
-    this.strength = i.strength ?? 'margins'
+    this.strength = oneOf('strength', i.strength ?? 'margins', [
+      ...STRENGTHS,
+      'pairwise-opposition',
+    ])
     this.excludeTies = i.excludeTies ?? false
   }
 

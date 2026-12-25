@@ -8,6 +8,8 @@ leave both unranked.
 */
 export type Strength = 'margins' | 'winning-votes'
 
+export const STRENGTHS: readonly Strength[] = ['margins', 'winning-votes']
+
 // Strength of a win by `xOverY` votes to `yOverX`.
 export const winStrength = (
   strength: Strength,

@@ -1,5 +1,6 @@
 import type { Ballot } from '../../types'
 import { normalizeBallots } from '../../utils'
+import { positiveInteger } from '../../utils/options'
 import { TwoRoundRunoff } from '../two-round-runoff'
 
 // The tiers holding a ballot's first `places` places.
@@ -43,7 +44,7 @@ export class SupplementaryVote<C extends string> extends TwoRoundRunoff<C> {
       preferences?: number | undefined
     },
   ) {
-    const preferences = input.preferences ?? 2
+    const preferences = positiveInteger('preferences', input.preferences ?? 2)
     super({
       ...input,
       ballots: normalizeBallots(input.ballots, input.candidates, false).map(

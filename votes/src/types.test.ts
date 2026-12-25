@@ -80,9 +80,9 @@ describe('types', () => {
     const strength = 'pairwise-opposition'
     expect(new Minimax({ ...profile, strength }).strength).toBe(strength)
     // @ts-expect-error: RankedPairs measures no pairwise opposition
-    expect(new RankedPairs({ ...profile, strength }).ranking()).toHaveLength(1)
+    expect(() => new RankedPairs({ ...profile, strength })).toThrow(RangeError)
     // @ts-expect-error: Schulze measures no pairwise opposition
-    expect(new Schulze({ ...profile, strength }).ranking()).toHaveLength(1)
+    expect(() => new Schulze({ ...profile, strength })).toThrow(RangeError)
   })
 
   it('names the types public signatures use', () => {

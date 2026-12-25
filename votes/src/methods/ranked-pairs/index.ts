@@ -2,8 +2,9 @@
 
 import { MatrixScoreMethod } from '../../classes/matrix-score-method'
 import type { Matrix, Profile, ScoreObject } from '../../types'
+import { oneOf } from '../../utils/options'
 import { scoresAny } from '../../utils/scores-zero'
-import { type Strength, winStrength } from '../../utils/strength'
+import { type Strength, STRENGTHS, winStrength } from '../../utils/strength'
 import { type Edge, lockEdges } from './lock-edges'
 
 /**
@@ -149,7 +150,7 @@ export class RankedPairs<C extends string> extends MatrixScoreMethod<C> {
   ) {
     super(i)
     this.edgeSorter = i.edgeSorter
-    this.strength = i.strength ?? 'winning-votes'
+    this.strength = oneOf('strength', i.strength ?? 'winning-votes', STRENGTHS)
   }
 
   public scores(): ScoreObject<C> {

@@ -2,7 +2,8 @@
 import { MatrixScoreMethod } from '../../classes/matrix-score-method'
 import type { Matrix, Profile, ScoreObject } from '../../types'
 import { pairwiseMatrix } from '../../utils/make-matrix'
-import { type Strength, winStrength } from '../../utils/strength'
+import { oneOf } from '../../utils/options'
+import { type Strength, STRENGTHS, winStrength } from '../../utils/strength'
 
 const initStrengths = <C extends string>(
   n: number,
@@ -80,7 +81,7 @@ export class Schulze<C extends string> extends MatrixScoreMethod<C> {
     },
   ) {
     super(i)
-    this.strength = i.strength ?? 'winning-votes'
+    this.strength = oneOf('strength', i.strength ?? 'winning-votes', STRENGTHS)
   }
 
   /**

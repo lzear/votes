@@ -4,6 +4,7 @@ import { Method } from '../../classes/method'
 import type { Ballot, Matrix, Ranking, ScoreObject } from '../../types'
 import { deepFreeze, matrixFromBallots, weightOf } from '../../utils'
 import { config } from '../../utils/config'
+import { positiveInteger } from '../../utils/options'
 import { sum } from '../../utils/sum'
 
 /**
@@ -121,11 +122,7 @@ export class MajorityJudgment<C extends string> extends Method<C> {
     clampGrades?: boolean | undefined
   }) {
     super(i.candidates)
-    this.grades = i.grades ?? 6
-    if (!Number.isSafeInteger(this.grades) || this.grades < 1)
-      throw new RangeError(
-        `Grades should be a positive integer, not ${this.grades}`,
-      )
+    this.grades = positiveInteger('grades', i.grades ?? 6)
     this.unrankedLast = i.unrankedLast ?? true
     this.countBlank = i.countBlank ?? false
     const g = this.grades

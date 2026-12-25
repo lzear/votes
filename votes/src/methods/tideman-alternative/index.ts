@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import type { Matrix } from '../../types'
 import { findSmithSet } from '../../utils'
+import { oneOf } from '../../utils/options'
 import { InstantRunoffHybrid } from '../instant-runoff/hybrid'
 import { beatpaths } from '../schulze'
 
@@ -45,7 +46,10 @@ export class TidemanAlternative<
     },
   ) {
     super(input)
-    this.topSet = input.topSet ?? 'smith'
+    this.topSet = oneOf('topSet', input.topSet ?? 'smith', [
+      'smith',
+      'schwartz',
+    ])
   }
 
   /**

@@ -1,5 +1,6 @@
 import type { Profile, Ranking, Round, ScoreObject } from '../types'
 import { completeRanking } from '../utils/normalize'
+import { oneOf } from '../utils/options'
 import type { MethodCtor, Ranker } from './method'
 
 /**
@@ -109,5 +110,8 @@ export const tiebreaker = <C extends string>(
     Record<string, unknown>
   const { mode = 'restricted', label, ...props } = opts
   const input = { ...profile, ...props, tieBreakers: after }
-  return fromMethod(() => new Ctor(input), { name: label ?? Ctor.label, mode })
+  return fromMethod(() => new Ctor(input), {
+    name: label ?? Ctor.label,
+    mode: oneOf('mode', mode, ['restricted', 'full', 'recursive']),
+  })
 }
