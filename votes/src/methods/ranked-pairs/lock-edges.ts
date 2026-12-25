@@ -15,7 +15,7 @@ export type Edge = {
   /**
   Strength of the win: the winner's votes, or the margin.
   */
-  value: number
+  strength: number
   /**
   Total voters expressing a preference between these two candidates.
   */

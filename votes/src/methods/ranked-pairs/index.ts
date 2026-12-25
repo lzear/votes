@@ -48,7 +48,7 @@ const lock = (
         ? {
             from,
             to,
-            value: winStrength(strength, value, against),
+            strength: winStrength(strength, value, against),
             total: value + against,
           }
         : []
@@ -57,7 +57,7 @@ const lock = (
   // Strongest first, then in the sorter's order. Edges neither tells apart
   // lock together, so that the result does not depend on candidate order.
   const order = (a: Edge, b: Edge) =>
-    b.value - a.value || (edgeSorter?.(a, b) ?? 0)
+    b.strength - a.strength || (edgeSorter?.(a, b) ?? 0)
   const groups: Edge[][] = []
   for (const edge of allEdges.toSorted(order)) {
     const group = groups.at(-1)
@@ -117,7 +117,7 @@ canonical Tideman; pairs it cannot tell apart still lock simultaneously.
 `byTotalParticipation` (exported from this module) is a ready-made sorter
 that prefers pairs where more voters expressed a preference.
 
-The `Edge` type passed to the sorter has `{ from, to, value, total }`.
+The `Edge` type passed to the sorter has `{ from, to, strength, total }`.
 
 `strength` measures a pair by the winner's votes (`'winning-votes'`, the
 default) or by its margin (`'margins'`): they differ when voters tie or leave
@@ -170,7 +170,7 @@ export class RankedPairs<C extends string> extends MatrixScoreMethod<C> {
       group.map((e, i) => ({
         winner: candidates[e.from]!,
         loser: candidates[e.to]!,
-        strength: e.value,
+        strength: e.strength,
         locked: locked[g]![i]!,
       })),
     )
