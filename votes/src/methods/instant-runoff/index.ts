@@ -9,6 +9,9 @@ import { firstChoices } from '../first-past-the-post/iterate-first-choices'
 Each round, the candidate with the fewest first choices among those left
 goes out, until one is left.
 
+Official counts drop a ballot once everyone it ranks is out: pass
+`unrankedLast: false` to get their round counts. The winner is the same.
+
 #### Wikipedia: [Instant-runoff voting](https://en.wikipedia.org/wiki/Instant-runoff_voting)
 */
 export class InstantRunoff<C extends string> extends TbEliminateLast<C> {

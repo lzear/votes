@@ -65,6 +65,11 @@ Chains methods: the first ranks the candidates, each next one re-ranks the
 tiers still tied. A round method breaks its round ties with the methods
 after it.
 
+A round tie they all leave goes out at once if no order of it changes who
+wins. Otherwise the count stops, and those who win in some order tie first.
+That search tries at most 10,000 sets of candidates and reads at most
+1,000,000 ballots; past that, everyone still in the race ties first.
+
 @example
 ```ts
 new Election({

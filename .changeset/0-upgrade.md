@@ -2,9 +2,9 @@
 'votes': major
 ---
 
-To move from 3.0.0, follow the README's section
-[Upgrading from 3](https://github.com/lzear/votes#upgrading-from-3). Main
-changes:
+To move from 3.0.0, follow
+[Upgrading from 3 to 4](https://github.com/lzear/votes/blob/main/votes/UPGRADING.md).
+Main changes:
 
 - Remove external dependency `javascript-lp-solver`.
 - New `Election` class to chain methods: each re-ranks the tiers still tied, and

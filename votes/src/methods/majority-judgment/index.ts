@@ -79,6 +79,8 @@ const compareValues = (a: [number, number][], b: [number, number][]) => {
 
 /**
 Ranks by majority grade, ties broken by Balinski–Laraki's majority value.
+A ballot's tiers are its grades, best first. Ties are broken one vote at a
+time, so give it whole weights.
 
 #### Wikipedia: [Majority judgment](https://en.wikipedia.org/wiki/Majority_judgment)
 */
