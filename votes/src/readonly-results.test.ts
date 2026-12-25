@@ -145,6 +145,6 @@ describe('readonly results', () => {
     steps[0]![0]!.locked = false
     // @ts-expect-error the Smith set is readonly
     smithSet({ candidates, ballots }).push('zz')
-    expect(new Borda({ candidates, ballots }).scores()).toStrictEqual(scores)
+    expect(borda.scores()).toStrictEqual({ a: 20, b: 21, c: 13 })
   })
 })
