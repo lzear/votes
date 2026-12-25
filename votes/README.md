@@ -153,7 +153,7 @@ const [step] = new Election({
   methods: [InstantRunoff, Borda],
 }).result().steps
 
-const [round] = step.runs[0].rounds
+const round = step?.runs[0]?.rounds?.[0]
 // {
 //   index: 0,
 //   candidates: ['a', 'b', 'c'],
