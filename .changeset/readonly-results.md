@@ -2,4 +2,5 @@
 'votes': major
 ---
 
-Results are readonly, cached ones frozen, and a matrix input is copied.
+Results are readonly in their types, cached ones frozen, and a matrix input is
+copied.

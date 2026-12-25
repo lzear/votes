@@ -28,10 +28,10 @@ A pair in the lock order: `winner` beats `loser` by `strength`, and the pair
 locks unless it closes a cycle.
 */
 export type LockStep<C extends string> = {
-  winner: C
-  loser: C
-  strength: number
-  locked: boolean
+  readonly winner: C
+  readonly loser: C
+  readonly strength: number
+  readonly locked: boolean
 }
 
 // Groups of equal-strength wins, strongest first, and whether each locks.
@@ -163,7 +163,7 @@ export class RankedPairs<C extends string> extends MatrixScoreMethod<C> {
   are those no locked pair beats; the ranking below them runs again on the
   rest.
   */
-  public lockSteps(): LockStep<C>[][] {
+  public lockSteps(): readonly (readonly LockStep<C>[])[] {
     const { candidates } = this.matrix
     const { groups, locked } = lock(this.matrix, this.edgeSorter, this.strength)
     return groups.map((group, g) =>

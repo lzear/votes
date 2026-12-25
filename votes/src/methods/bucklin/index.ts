@@ -46,7 +46,7 @@ export class Bucklin<C extends string> extends BallotScoreMethod<C> {
   an absolute majority: the weight of the ballots placing each candidate
   within, a tier across the cut counting for its share of places within.
   */
-  public counts(): ScoreObject<C>[] {
+  public counts(): readonly ScoreObject<C>[] {
     const half =
       totalBallotsWeight(this.castBallots(this.candidates)) / 2 + config.EPSILON
     const counts: ScoreObject<C>[] = []

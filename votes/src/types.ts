@@ -61,7 +61,7 @@ export type Profile<C extends string> = {
 /**
 A number per candidate: points behind a ranking, or chances to win.
 */
-export type ScoreObject<C extends string> = Record<C, number>
+export type ScoreObject<C extends string> = Readonly<Record<C, number>>
 
 /**
 Candidates in tiers, best first: each tier lists candidates tied together.
@@ -121,7 +121,7 @@ export type RoundOutcome<C extends string, I = undefined> = {
   /**
   The count the round decides on, such as first choices.
   */
-  readonly scores: Readonly<ScoreObject<C>>
+  readonly scores: ScoreObject<C>
   /**
   Each tiebreaker the round ran on a tie, in order.
   */

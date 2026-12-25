@@ -1,12 +1,16 @@
 import {
   Borda,
+  Bucklin,
   Copeland,
   Election,
   InstantRunoff,
   MajorityJudgment,
+  Minimax,
   RandomCandidates,
   RandomDictator,
+  RankedPairs,
   rngGenerator,
+  smithSet,
 } from '.'
 
 const candidates = ['a', 'b', 'c']
@@ -106,5 +110,41 @@ describe('readonly results', () => {
       // @ts-expect-error the matrix is readonly
       copeland.matrix.array[0][1] = 9
     }).toThrow(TypeError)
+  })
+
+  it('keeps scores, medians, counts, worst defeats, lock steps and the Smith set', () => {
+    const borda = new Borda({ candidates, ballots })
+    const scores = borda.scores()
+    // @ts-expect-error scores are readonly
+    scores.a = 99
+    // @ts-expect-error probabilities are readonly
+    new RandomDictator({
+      candidates,
+      ballots,
+      rng: rngGenerator('r'),
+    }).probabilities().a = 1
+    // @ts-expect-error medians are readonly
+    new MajorityJudgment({ candidates, ballots }).medians().a = 99
+    // @ts-expect-error counts are readonly
+    new Bucklin({ candidates, ballots }).counts().pop()
+    // @ts-expect-error a count is readonly
+    new Bucklin({ candidates, ballots }).counts()[0]!.a = 99
+    const minimax = new Minimax({ candidates, ballots })
+    // @ts-expect-error worst defeats are readonly
+    minimax.worstDefeats().a = { opponents: [], defeat: 0 }
+    // @ts-expect-error a worst defeat is readonly
+    minimax.worstDefeats().a.defeat = 99
+    // @ts-expect-error a worst defeat's opponents are readonly
+    minimax.worstDefeats().a.opponents.push('zz')
+    const steps = new RankedPairs({ candidates, ballots }).lockSteps()
+    // @ts-expect-error lock step groups are readonly
+    steps.pop()
+    // @ts-expect-error a group of lock steps is readonly
+    steps[0]!.pop()
+    // @ts-expect-error a lock step is readonly
+    steps[0]![0]!.locked = false
+    // @ts-expect-error the Smith set is readonly
+    smithSet({ candidates, ballots }).push('zz')
+    expect(new Borda({ candidates, ballots }).scores()).toStrictEqual(scores)
   })
 })

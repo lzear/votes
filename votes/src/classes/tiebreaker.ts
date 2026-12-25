@@ -43,7 +43,7 @@ A ranking of tied candidates, and what the method behind it reports.
 */
 export type Run<C extends string> = {
   readonly ranking: Ranking<C>
-  readonly scores?: Readonly<ScoreObject<C>>
+  readonly scores?: ScoreObject<C>
   readonly rounds?: readonly Round<C, unknown>[]
 }
 

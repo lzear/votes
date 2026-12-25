@@ -26,17 +26,17 @@ negative when it wins every duel by margins) and the `opponents` inflicting
 it.
 */
 export type WorstDefeat<C extends string> = {
-  opponents: C[]
-  defeat: number
+  readonly opponents: readonly C[]
+  readonly defeat: number
 }
 
 const computeWorstDefeats = <C extends string>(
   matrix: Matrix<C>,
   strength: MinimaxStrength,
   excludeTies: boolean,
-): Record<C, WorstDefeat<C>> =>
-  Object.fromEntries(
-    matrix.candidates.map((candidate, c1Index) => {
+): Readonly<Record<C, WorstDefeat<C>>> =>
+  Object.fromEntries<WorstDefeat<C>>(
+    matrix.candidates.map((candidate, c1Index): [C, WorstDefeat<C>] => {
       // Opponent, votes against, votes for in each duel.
       const duels = matrix.array[c1Index]!.flatMap(
         (yOverX, c2Index): [C, number, number][] =>
@@ -67,7 +67,7 @@ const computeWorstDefeats = <C extends string>(
         },
       ]
     }),
-  ) as Record<C, WorstDefeat<C>>
+  ) as Readonly<Record<C, WorstDefeat<C>>>
 
 /**
 The candidate whose worst defeat is the smallest wins. Scores are minus each
@@ -118,7 +118,7 @@ export class Minimax<C extends string> extends MatrixScoreMethod<C> {
   Each candidate's worst defeat and who inflicts it: Minimax scores it,
   negated.
   */
-  public worstDefeats(): Record<C, WorstDefeat<C>> {
+  public worstDefeats(): Readonly<Record<C, WorstDefeat<C>>> {
     return computeWorstDefeats(this.matrix, this.strength, this.excludeTies)
   }
 }

@@ -8,4 +8,4 @@ export const scoresAny = <C extends string>(
 
 export const scoresZero = <C extends string>(
   candidates: readonly C[],
-): ScoreObject<C> => scoresAny(candidates, 0)
+): Record<C, number> => scoresAny(candidates, 0)
