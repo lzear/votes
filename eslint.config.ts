@@ -4,7 +4,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 const base = await config()
 
 export default defineConfig(
-  globalIgnores(['votes/docs/**']),
+  globalIgnores(['votes/docs/**', 'votes/CHANGELOG.md']),
   ...base,
   {
     files: ['votes/**/*.test.ts'],
