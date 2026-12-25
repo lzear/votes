@@ -3,7 +3,7 @@ import type { Ballot, Ranking } from '../../types'
 import { weightOf } from '../../utils'
 
 // Splits each tier by the ballot, the candidates it leaves out last.
-export const refine = <C extends string>(
+const refine = <C extends string>(
   tiers: Ranking<C>,
   ballot: Ballot<C>,
 ): C[][] => {

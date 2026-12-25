@@ -105,7 +105,7 @@ export const pairwise = ({
 }
 
 // Strongest path between every ordered pair, by enumerating simple paths.
-export const strongestPaths = (d: number[][]): number[][] => {
+const strongestPaths = (d: number[][]): number[][] => {
   const n = d.length
   const P = range(n).map(() => range(n).map(() => 0))
   for (const s of range(n)) {
@@ -322,7 +322,7 @@ export const smith = (c: string[], N: number[][]) => {
 }
 
 // Those whom whoever beats them by a chain of wins, they beat back by one.
-export const schwartz = (c: string[], N: number[][]) => {
+const schwartz = (c: string[], N: number[][]) => {
   const n = c.length
   const r = N.map((row, i) => row.map((v, j) => v > N[j]![i]!))
   for (const k of range(n))
